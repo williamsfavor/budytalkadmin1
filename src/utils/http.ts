@@ -3,8 +3,8 @@ import axios from "axios";
 // Create Axios instance
 const api = axios.create({
   // baseURL: "http://localhost:4000",
-   baseURL: "http://localhost:4000",
-  //baseURL: "https://straight-libbey-ekaleinvestmentsltd-bc2eddbe.koyeb.app",
+   //baseURL: "http://localhost:4000",
+  baseURL: "https://straight-libbey-ekaleinvestmentsltd-bc2eddbe.koyeb.app",
   // baseURL:"https://budytalk-backend-main2.vercel.app",
   headers: {
     'Content-Type': 'application/json',

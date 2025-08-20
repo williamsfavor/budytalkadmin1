@@ -16,7 +16,6 @@ interface AuthContextType {
   isLoading: boolean;
   user: User | null;
   setUser: (user: User | null) => void;
- 
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
