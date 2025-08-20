@@ -1,0 +1,68 @@
+import PostsTable from "@/components/posts/poststable";
+import CustomInput from "@/components/ui/inputComp";
+import PaginationComponent from "@/components/ui/pagination";
+import { ChevronDown, RotateCcw } from "lucide-react";
+
+
+
+export default function ReportedPosts(){
+
+
+    return (
+
+        <div className="w-full h-auto bg-white px-6 py-7 shadow-[var(--shadow-lg-up)] min-h-[20vh] rounded-[8px]">
+        <div className="w-full flex justify-between items-center">
+          {/* search */}
+          <div className="w-[45%] flex items-center gap-4 justify-between">
+              {/* heading */}
+        
+
+          {/* input */}
+            <div className="w-[80%]">
+              <CustomInput
+                parentStyle={true}
+                customStyle="h-[30px] w-full border-gray-300"
+                placeholder="search"
+                inputType="search"
+                iconPosition="left"
+              ></CustomInput>
+            </div>
+          </div>
+
+          {/* filter */}
+          <div className="flex items-center space-x-4">
+            <span className="text-gray-700 font-bold">Filter By</span>
+            <div className="flex text-sm text-gray-500">
+
+              <div className="relative">
+                  <select className="border border-gray-300  px-5 py-1 appearance-none pr-8">
+                  <option>Date</option>
+                  {/* Add more options as needed */}
+                  </select>
+                  <ChevronDown
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+                  size={16}
+                  />
+              </div>
+            
+
+              <button className="flex items-center text-red-500 border border-gray-300 hover:text-red-700 font-semibold  text-sm px-3 py-1">
+                  <RotateCcw className="mr-1" size={16} />
+                  Reset Filter
+              </button>
+            </div>
+
+          </div>
+        </div>
+        {/* users table */}
+        <div className="mt-8 px-5">
+          <PostsTable></PostsTable>
+        </div>
+        {/* pagination */}
+        <div className="py-4">
+          <PaginationComponent></PaginationComponent>
+        </div>
+         
+        </div>
+    );
+}
