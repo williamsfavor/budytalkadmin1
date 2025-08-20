@@ -37,14 +37,14 @@ const LoginWrapper:FC = () => {
      async function loginAdmin(){
 
      const response = await dispatch(login({email,password}));
-     if(response.payload){
-      
+     if(response.payload ){
+      console.log(response.payload);
       navigate('/loading')
      }
      
     }
 
-
+console.log(loading);
     return (
       <div className="w-screen h-screen bg-white flex items-center justify-center">
         <div className="w-[27rem] h-[30rem] shadow-2xl flex items-center justify-center space-y-4.5 flex-col rounded-2xl py-[10px] px-[26px]">
@@ -77,7 +77,7 @@ const LoginWrapper:FC = () => {
 
           <div className="flex w-full space-x-2">
             <input type="checkbox"></input>
-            <p className="text-sm">Keey me logged in</p>
+            <p className="text-sm">Keep me logged in</p>
           </div>
 
           <button 

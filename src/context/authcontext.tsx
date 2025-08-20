@@ -60,10 +60,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const validateAuth = async () => {
       const token = localStorage.getItem('authToken');
+      console.log("token in the authcontext",token);
       if (token) {
         const storedUser = localStorage.getItem('user');
         try {
           const parsedUser = storedUser ? JSON.parse(storedUser) : null;
+          console.log("parsedUser in the authcontext",parsedUser);
           if (
             parsedUser &&
             typeof parsedUser === 'object' &&

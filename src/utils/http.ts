@@ -3,8 +3,8 @@ import axios from "axios";
 // Create Axios instance
 const api = axios.create({
   // baseURL: "http://localhost:4000",
-  // baseURL: "http://localhost:4000",
-  baseURL: "https://straight-libbey-ekaleinvestmentsltd-bc2eddbe.koyeb.app",
+   baseURL: "http://localhost:4000",
+  //baseURL: "https://straight-libbey-ekaleinvestmentsltd-bc2eddbe.koyeb.app",
   // baseURL:"https://budytalk-backend-main2.vercel.app",
   headers: {
     'Content-Type': 'application/json',
@@ -20,7 +20,7 @@ export const PLACEHOLDER_IMAGE_URL = "https://i0.wp.com/port2flavors.com/wp-cont
 // Request Interceptor to add Authorization header
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("authToken"); // Get token from local storage
+    const token = localStorage.getItem("authToken");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -90,7 +90,7 @@ export const apiRequests = {
     }
   },
   //get all admins
-  getAdmins: () => api.get("/admin/admins"),
+  getAdmins: () => api.get("/admin/admins/all"),
   //get admin by id
   getAdminById: (id: string) => api.get(`/admin/${id}`),
   //create admin
