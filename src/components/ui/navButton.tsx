@@ -1,4 +1,4 @@
-import { Component, type ComponentType, type ReactNode } from "react";
+import { type ComponentType } from "react";
 import clsx from "clsx";
 import { Link, useLocation } from "react-router-dom";
 import type { SubLinks } from "./sidebar";

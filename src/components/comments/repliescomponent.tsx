@@ -1,7 +1,7 @@
 import { Heart, Verified } from "lucide-react";
-import type { CommentInterface } from "./comment";
+import type { Comment } from "./comment";
 
-export default function ReplyComponent(props: CommentInterface) {
+export default function ReplyComponent(props: Comment) {
   const comment = props;
 
   return (
@@ -11,13 +11,13 @@ export default function ReplyComponent(props: CommentInterface) {
         <div className="flex justify-between items-center">
           <div>
             <div className="font-bold text-md flex gap-1 items-center">
-              <span>{comment.author}</span>
+              <span>{comment.user.displayName}</span>
               <div>
                 <Verified className="fill-primary stroke-white"></Verified>
               </div>
-              <span className="text-gray-400 text-xs">{comment.date}d</span>
+              <span className="text-gray-400 text-xs">{comment.createdAt}d</span>
             </div>
-            <div className="text-gray-500 text-xs">{comment.title}</div>
+            <div className="text-gray-500 text-xs">{comment.parentComment?.content}</div>
           </div>
         </div>
         <p className="text-gray-700 mt-1 text-[14px]">{comment.content}</p>

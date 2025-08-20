@@ -12,7 +12,7 @@ import { type RootState } from "@/store/store";
 import { legalSetRowSelection, legalSetSorting, type LegalDocument } from "@/store/legal/legal";
 import Notification from "@/components/ui/notificatins";
 import { useLegalDocuments } from "@/hooks";
-import {  SquareArrowOutUpRightIcon, Trash2Icon } from "lucide-react";
+import {  SquareArrowOutUpRightIcon } from "lucide-react";
 
 const LegalTable = () => {
   const dispatch = useDispatch();

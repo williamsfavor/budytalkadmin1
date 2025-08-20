@@ -372,9 +372,7 @@ const legalSlice = createSlice({
         };
 
         state.legalList = results.map((item: Record<string, unknown>) => {
-          return {
-            
-          };
+          return item as unknown as LegalDocument;
         });
         // state.postsList = [];
         state.legalLoadingData = false;

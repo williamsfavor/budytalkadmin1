@@ -1,7 +1,6 @@
 import {  type JSX } from 'react';
 import {  Navigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import type { RootState } from "@/store/store" // Adjust path to your Redux store types
+
 import { useAuth } from '@/context/authcontext';
 import LoadingPage from '@/screens/loading';
 

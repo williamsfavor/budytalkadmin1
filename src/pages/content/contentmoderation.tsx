@@ -158,7 +158,14 @@ export default function ContentModeration(){
           </div>
           {/* pagination */}
           <div className="py-4">
-            <PaginationComponent></PaginationComponent>
+            <PaginationComponent
+              total={100}
+              page={1}
+              limit={10}
+              totalPages={10}
+              isLoading={false}
+              onPageChange={(page) => console.log('Page changed to:', page)}
+            />
           </div>
            
           </div>

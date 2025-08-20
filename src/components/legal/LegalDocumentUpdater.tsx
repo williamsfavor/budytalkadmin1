@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useLegalDocument } from '@/hooks';
-import { LegalDocumentStatus, LegalDocumentType } from '@/store/legal/legal';
+import { LegalDocumentStatus } from '@/store/legal/legal';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -193,18 +193,13 @@ const LegalDocumentUpdater: React.FC<LegalDocumentUpdaterProps> = ({
                 <Label htmlFor="status">Status</Label>
                 <Select
                   value={formData.status || ''}
-                  onValueChange={(value) => handleInputChange('status', value)}
+                  onChange={(e) => handleInputChange('status', e.target.value)}
                 >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Object.values(LegalDocumentStatus).map((status) => (
-                      <SelectItem key={status} value={status}>
-                        {status.charAt(0).toUpperCase() + status.slice(1)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
+                  {Object.values(LegalDocumentStatus).map((status) => (
+                    <option key={status} value={status}>
+                      {status.charAt(0).toUpperCase() + status.slice(1)}
+                    </option>
+                  ))}
                 </Select>
               </div>
             </div>
@@ -294,7 +289,7 @@ const LegalDocumentUpdater: React.FC<LegalDocumentUpdaterProps> = ({
               <Switch
                 id="requiresUserConsent"
                 checked={formData.requiresUserConsent || false}
-                onCheckedChange={(checked) => handleInputChange('requiresUserConsent', checked)}
+                onChange={(e) => handleInputChange('requiresUserConsent', e.target.checked)}
               />
               <Label htmlFor="requiresUserConsent">Requires User Consent</Label>
             </div>

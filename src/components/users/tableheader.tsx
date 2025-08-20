@@ -1,6 +1,6 @@
 import { ChevronDown, RotateCcw } from "lucide-react";
 import Input from "../ui/inputComp";
-import type { ChangeEvent } from "react";
+
 
 
 interface TableHeaderProp{

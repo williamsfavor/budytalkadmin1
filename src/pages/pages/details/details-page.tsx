@@ -2,10 +2,10 @@ import LegalPageEditor from "@/components/legal/LegalPageEditor";
 import type { RootState } from "@/store/store";
 import { ArrowLeft } from "lucide-react";
 import { useSelector } from "react-redux";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useLegalDocument } from "@/hooks/useLegalDocuments";
 import { useEffect, useCallback } from "react";
-import type { LegalDocument } from "@/types/legal"; // Adjust import path as needed
+import type { LegalDocument } from "@/store/legal/legal";
 
 export default function PageDetails() {
     const user = useSelector((state:RootState)=>state.auth.user);
@@ -84,11 +84,27 @@ export default function PageDetails() {
                 <p>Back to Pages </p>
             </button>
 
-            <LegalPageEditor
-                document={document}
-                onSave={handleSave}
-                onCancel={handleCancel}
-            />
+            {document && (
+              <LegalPageEditor
+                  document={{
+                    id: document.id,
+                    title: document.title,
+                    type: 'privacy_policy' as any, // Map to the expected type
+                    status: document.status as any, // Map to the expected status
+                    content: document.content,
+                    summary: document.summary,
+                    version: document.version,
+                    author: document.metadata?.author,
+                    lastUpdated: document.updatedAt,
+                    requiresUserConsent: document.requiresUserConsent,
+                    consentVersion: document.consentVersion,
+                    createdAt: document.createdAt,
+                    updatedAt: document.updatedAt
+                  }}
+                  onSave={handleSave}
+                  onCancel={handleCancel}
+              />
+            )}
         </div>
     );
 }

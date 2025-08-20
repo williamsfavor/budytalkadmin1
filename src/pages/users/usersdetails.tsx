@@ -14,7 +14,7 @@ const UserDetailsPage = () => {
     const queryParams = new URLSearchParams(window.location.search);
     const user = queryParams.get("user"); // Extract 'user' parameter from the query string
     const dispatch = useDispatch<AppDispatch>();
-    const { userDetails,loadingUserDetails } = useSelector((state:RootState)=>state.userManager);
+    const { loadingUserDetails } = useSelector((state:RootState)=>state.userManager);
 
     useEffect(() => {
       if (user) {

@@ -21,27 +21,27 @@ interface User {
     const [showPermissionModal, setShowPermissionModal] = useState<User | null>(null);
     const [adminLoading,setAdminLoading] = useState<boolean>(true);
   
-    const availablePermissions: string[] = [
-      "full_access",
-      "override",
-      "audit_logs",
-      "assign_roles",
-      "resolve_disputes",
-      "review_content",
-      "apply_sanctions",
-      "bulk_actions",
-      "review_audit_trails",
-      "handle_escalations",
-      "receive_alerts",
-      "communicate_users",
-      "guide_strategy",
-      "access_analytics",
-      "monitor_trends",
-      "collaborate_guidelines",
-      "configure_automation",
-      "analyze_patterns",
-      "recommend_improvements"
-    ];
+    // const availablePermissions: string[] = [
+    //   "full_access",
+    //   "override",
+    //   "audit_logs",
+    //   "assign_roles",
+    //   "resolve_disputes",
+    //   "review_content",
+    //   "apply_sanctions",
+    //   "bulk_actions",
+    //   "review_audit_trails",
+    //   "handle_escalations",
+    //   "receive_alerts",
+    //   "communicate_users",
+    //   "guide_strategy",
+    //   "access_analytics",
+    //   "monitor_trends",
+    //   "collaborate_guidelines",
+    //   "configure_automation",
+    //   "analyze_patterns",
+    //   "recommend_improvements"
+    // ];
   
     const addUser = (newUser: User) => {
       setUsers([...users, newUser]);

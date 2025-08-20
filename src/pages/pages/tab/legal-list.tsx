@@ -3,9 +3,9 @@ import CustomInput from "@/components/ui/inputComp";
 import PaginationComponent from "@/components/ui/pagination";
 import  TableSkeleton from "@/components/ui/tableSkeleton";
 import { setSearchValue } from "@/store/legal/legal";
-import type { AppDispatch, RootState } from "@/store/store";
+import type { AppDispatch } from "@/store/store";
 import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useLegalDocuments } from "@/hooks";
 
 
@@ -18,7 +18,6 @@ export default function LegalList(){
 
     // Use the custom hook for data management
     const {
-      documents,
       isFetching: legalLoadingData,
       pagination,
       fetchDocuments,

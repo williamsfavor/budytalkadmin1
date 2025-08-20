@@ -11,7 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 export default function ReportedCompanies(){
 
     const dispatch = useDispatch<AppDispatch>();
-    const { filtersOn,statusFilter } = useSelector((state:RootState)=>state.companies);
+    const { filtersOn } = useSelector((state:RootState)=>state.companies);
     const [search, setSearch] = useState('');
             
     useEffect(()=>{
@@ -72,7 +72,14 @@ export default function ReportedCompanies(){
           </div>
           {/* pagination */}
           <div className="py-4">
-            <PaginationComponent></PaginationComponent>
+            <PaginationComponent
+              total={100}
+              page={1}
+              limit={10}
+              totalPages={10}
+              isLoading={false}
+              onPageChange={(page) => console.log('Page changed to:', page)}
+            />
           </div>
            
           </div>

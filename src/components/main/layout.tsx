@@ -4,7 +4,7 @@ import CustomInput from "../ui/inputComp";
 import { Bell, ArrowDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import NavBarWindow from "../ui/notificatins";
+import Notification from "../ui/notificatins";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
 import { toggleNotificationModel } from "@/store/ui/uistate";
@@ -97,7 +97,7 @@ function AppLayout() {
               </div>
               {
                 showNavBarModel?
-                <NavBarWindow/>
+                <Notification message="Notifications" type="info" />
                 :<></>
               }
 

@@ -18,7 +18,7 @@ export default function UsersTable(){
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-bold">Daily New users</h2>
               <div className="flex space-x-2">
-                <CustomInput value={search} onChange={(e)=>setSearch} parentStyle={true} inputType="search" iconPosition="left" customStyle="bg-gray-100 border-2 border-gray-400 rounded-full"/>
+                <CustomInput value={search} onChange={(e)=>setSearch(e.target.value)} parentStyle={true} inputType="search" iconPosition="left" customStyle="bg-gray-100 border-2 border-gray-400 rounded-full"/>
                 <select className="border border-gray-300 rounded-lg px-3 py-1">
                   <option>October</option>
                 </select>
